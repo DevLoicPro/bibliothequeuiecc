@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html class="light" lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Mon Espace - Bibliothèque UIECC</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "uiecc-green": "#009640",
+                        "uiecc-red": "#e30613",
+                        "uiecc-yellow": "#ffd700",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"],
+                        "body": ["Outfit", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 font-body transition-colors duration-300">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col fixed inset-y-0 z-40 transition-transform -translate-x-full lg:translate-x-0" id="sidebar">
+            <div class="p-8 border-b border-slate-200 dark:border-slate-800">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <img src="assets/icons/image.png" alt="UIECC Logo" class="h-10 w-auto">
+                    <div>
+                        <h1 class="font-display text-xl font-black text-uiecc-green dark:text-white uppercase leading-none">UIECC</h1>
+                        <p class="text-[8px] font-bold tracking-widest text-uiecc-red dark:text-uiecc-yellow uppercase">Espace Membre</p>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="flex-grow p-6 space-y-2">
+                <a href="#" class="flex items-center gap-4 px-4 py-3 rounded-2xl bg-uiecc-green text-white font-bold shadow-lg shadow-uiecc-green/20">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    Tableau de bord
+                </a>
+                <a href="#" class="flex items-center gap-4 px-4 py-3 rounded-2xl text-slate-500 dark:text-slate-400 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-uiecc-green transition-all">
+                    <span class="material-symbols-outlined">book_4</span>
+                    Mes Emprunts
+                </a>
+                <a href="#" class="flex items-center gap-4 px-4 py-3 rounded-2xl text-slate-500 dark:text-slate-400 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-uiecc-green transition-all">
+                    <span class="material-symbols-outlined">favorite</span>
+                    Favoris
+                </a>
+                <a href="#" class="flex items-center gap-4 px-4 py-3 rounded-2xl text-slate-500 dark:text-slate-400 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-uiecc-green transition-all">
+                    <span class="material-symbols-outlined">history</span>
+                    Historique
+                </a>
+                <div class="pt-6 mt-6 border-t border-slate-200 dark:border-slate-800">
+                    <p class="px-4 text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-4">Paramètres</p>
+                    <a href="#" class="flex items-center gap-4 px-4 py-3 rounded-2xl text-slate-500 dark:text-slate-400 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-uiecc-green transition-all">
+                        <span class="material-symbols-outlined">person</span>
+                        Mon Profil
+                    </a>
+                    <a href="#" class="flex items-center gap-4 px-4 py-3 rounded-2xl text-slate-500 dark:text-slate-400 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-uiecc-green transition-all">
+                        <span class="material-symbols-outlined">notifications</span>
+                        Notifications
+                    </a>
+                </div>
+            </nav>
+
+            <div class="p-6">
+                <a href="login.html" class="flex items-center gap-4 px-4 py-3 rounded-2xl text-uiecc-red font-bold bg-uiecc-red/5 hover:bg-uiecc-red hover:text-white transition-all">
+                    <span class="material-symbols-outlined">logout</span>
+                    Déconnexion
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-grow lg:ml-72 bg-slate-50 dark:bg-slate-950 min-h-screen pb-24 lg:pb-8">
+            <!-- Topbar -->
+            <header class="h-20 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 px-4 md:px-8 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <h2 class="text-lg md:text-xl font-black font-display text-slate-900 dark:text-white truncate">👋 <span class="hidden md:inline">Bonjour, </span>Loic</h2>
+                </div>
+                
+                <div class="flex items-center gap-2 md:gap-6">
+                    <div class="relative hidden sm:block">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+                        <input type="text" placeholder="Rechercher..." class="bg-slate-100 dark:bg-slate-800 border-none rounded-xl pl-10 pr-4 py-2 text-sm focus:ring-2 ring-uiecc-green w-48 xl:w-64">
+                    </div>
+                    <button class="p-2 text-slate-400 hover:text-uiecc-green transition-colors relative">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <span class="absolute top-2 right-2 w-2 h-2 bg-uiecc-red rounded-full"></span>
+                    </button>
+                    <div class="flex items-center gap-3 md:pl-6 md:border-l border-slate-200 dark:border-slate-800">
+                        <div class="text-right hidden sm:block">
+                            <p class="text-xs font-black text-slate-900 dark:text-white leading-tight">Loic Etoundi</p>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Étudiant</p>
+                        </div>
+                        <div class="h-10 w-10 rounded-xl bg-uiecc-green flex items-center justify-center text-white font-black text-sm shadow-lg shadow-uiecc-green/20">LE</div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="p-4 md:p-8">
+                <!-- Dashboard Section -->
+                <div id="section-dashboard" class="dashboard-view animate-fade-in">
+                    <!-- Stats Grid -->
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-8 mb-12">
+                        <div class="bg-white dark:bg-slate-900 p-6 md:p-8 rounded-[24px] md:rounded-[32px] shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col md:flex-row items-center gap-4 md:gap-6 text-center md:text-left">
+                            <div class="h-12 w-12 md:h-16 md:w-16 rounded-2xl bg-uiecc-green/10 flex items-center justify-center text-uiecc-green">
+                                <span class="material-symbols-outlined text-3xl md:text-4xl">book_4</span>
+                            </div>
+                            <div>
+                                <p class="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Emprunts</p>
+                                <p class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white">03</p>
+                            </div>
+                        </div>
+                        <div class="bg-white dark:bg-slate-900 p-6 md:p-8 rounded-[24px] md:rounded-[32px] shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col md:flex-row items-center gap-4 md:gap-6 text-center md:text-left">
+                            <div class="h-12 w-12 md:h-16 md:w-16 rounded-2xl bg-uiecc-yellow/10 flex items-center justify-center text-uiecc-yellow text-uiecc-green">
+                                <span class="material-symbols-outlined text-3xl md:text-4xl">schedule</span>
+                            </div>
+                            <div>
+                                <p class="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">En attente</p>
+                                <p class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white">01</p>
+                            </div>
+                        </div>
+                        <div class="bg-white dark:bg-slate-900 p-6 md:p-8 rounded-[24px] md:rounded-[32px] shadow-sm border border-slate-200 dark:border-slate-800 hidden md:flex items-center gap-6">
+                            <div class="h-16 w-16 rounded-2xl bg-uiecc-red/10 flex items-center justify-center text-uiecc-red">
+                                <span class="material-symbols-outlined text-4xl">warning</span>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Retards</p>
+                                <p class="text-3xl font-black text-slate-900 dark:text-white">00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Active Loans and Recommendations -->
+                    <div class="grid grid-cols-1 xl:grid-cols-3 gap-8 md:gap-12">
+                        <div class="xl:col-span-2 space-y-8">
+                            <div class="flex items-center justify-between px-2">
+                                <h3 class="text-xl md:text-2xl font-black font-display text-slate-900 dark:text-white">Mes <span class="text-uiecc-green italic">Ouvrages</span></h3>
+                                <button onclick="switchTab('loans')" class="text-sm font-bold text-uiecc-green hover:underline">Voir tout</button>
+                            </div>
+                            
+                            <div class="bg-white dark:bg-slate-900 rounded-[32px] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-left min-w-[500px]">
+                                        <thead class="bg-slate-50 dark:bg-slate-800/50">
+                                            <tr>
+                                                <th class="px-8 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Ouvrage</th>
+                                                <th class="px-8 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Échéance</th>
+                                                <th class="px-8 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">Statut</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors group cursor-pointer">
+                                                <td class="px-8 py-5">
+                                                    <div class="flex items-center gap-4">
+                                                        <div class="h-12 w-8 bg-slate-100 rounded shadow-sm overflow-hidden flex-none">
+                                                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoSNnhsErNYnYm_ZI04TroWcP_yVBhkZrr6bwZQN7R6nIv4CYnYbW8UA0Z5cBGih7n6Ymdv18avBdaNf2MuPKg62j8q8sy6N7L8yEqiQksym7s-M9k3_iYr2wNxbz2MzjrYAD7mfZppOkwbY1AZAPx-xhcKTGMucSGBQrP6wCBRqqiXlsxlwnNAys72VrBx0Y2818xmivGmLj1XTxXQ6sC2Tjs3Ycx7tyamXFmQmdDPz1RsNn3zbSaIZANp77ESg_ibuQrj1v5dRAr" class="w-full h-full object-cover">
+                                                        </div>
+                                                        <div>
+                                                            <p class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-uiecc-green transition-colors">L'Étranger</p>
+                                                            <p class="text-[10px] font-bold text-slate-400">Albert Camus</p>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td class="px-8 py-5">
+                                                    <p class="text-xs font-black text-uiecc-green">27 Avr 2024</p>
+                                                    <p class="text-[10px] text-slate-400 uppercase font-black">Dans 11 jours</p>
+                                                </td>
+                                                <td class="px-8 py-5 text-right">
+                                                    <button class="px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-bold rounded-xl hover:bg-uiecc-green hover:text-white transition-all">Prolonger</button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-8">
+                            <h3 class="text-xl md:text-2xl font-black font-display text-slate-900 dark:text-white px-2">Suggérés pour <span class="text-uiecc-green italic">vous</span></h3>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-6">
+                                <div class="group cursor-pointer">
+                                    <div class="relative aspect-[3/4] rounded-2xl overflow-hidden mb-3 shadow-md group-hover:shadow-xl transition-all duration-500">
+                                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4xtK_MKYBTvQHIw4spwCb4z6fsGbusSaqJhsijaIEAwhWel6WVtZc1uuszst_vLRMfVNkubSaBLoNj2lkHIcc7tjqas18TlazkhDMu-QdB9Er-MXebNVs8FgtownKSSGflwYP2NYnX1ERPGE4n4kbX4yr_FdEXm08gpexWZmEPmp_wBvJHu5nmqveIJoKY4kpfjKrTIFyetydPfXnZ1Lb2kHqCTube8jmqpwRlUSrvnouq6iG6ZpxMbg1S0i1AbmYqyrb3mDxyvZb" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                                        <div class="absolute inset-0 bg-gradient-to-t from-uiecc-green/80 to-transparent opacity-0 group-hover:opacity-100 transition-all flex items-end p-4">
+                                            <span class="text-[10px] font-black text-white uppercase tracking-widest">Réserver</span>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs font-bold text-slate-900 dark:text-white truncate">Dune</p>
+                                    <p class="text-[10px] text-slate-400">F. Herbert</p>
+                                </div>
+                                <div class="group cursor-pointer">
+                                    <div class="relative aspect-[3/4] rounded-2xl overflow-hidden mb-3 shadow-md group-hover:shadow-xl transition-all duration-500">
+                                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDZ1s0GWn7j78w75rzc51uoxqnV5QFIktQW3Exfpch-lQWGlHeDBcx4yz7osn2D1e6fcHDIfd-Oyo8q21ybPqmdeHvcQJe9R9m5d-nhva2fXYKtk_c21BShQczRuPjcjEJq10-yJ3Q98NrBDxoUnJRg0wxlyMifrgB1BDFJFfWsRz6QQbuFUS-ACZgH2aKaBXmGzjQ-OFxCTIfuc1DTxe6dgkhCqDsXomy_XBET9pvdJnwnGJEZ70xtYv_VWd4t-WuNmQZ8CUv0muE" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                                        <div class="absolute inset-0 bg-gradient-to-t from-uiecc-green/80 to-transparent opacity-0 group-hover:opacity-100 transition-all flex items-end p-4">
+                                            <span class="text-[10px] font-black text-white uppercase tracking-widest">Réserver</span>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs font-bold text-slate-900 dark:text-white truncate">Sapiens</p>
+                                    <p class="text-[10px] text-slate-400">Y. N. Harari</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-8">
+                         <div class="bg-gradient-to-br from-uiecc-green to-[#007a33] rounded-[32px] p-8 text-white relative overflow-hidden shadow-lg shadow-uiecc-green/20">
+                            <h4 class="font-display font-black text-xl mb-3 relative z-10">Digital Reader</h4>
+                            <p class="text-xs text-white/70 mb-8 relative z-10 leading-relaxed">Accédez à notre liseuse numérique intégrée pour consulter vos ebooks en illimité.</p>
+                            <button class="w-full py-4 bg-white text-uiecc-green font-bold rounded-2xl text-xs relative z-10 shadow-lg hover:scale-[1.03] transition-transform">Lancer la liseuse</button>
+                            <span class="material-symbols-outlined absolute -bottom-4 -right-4 text-white/10 text-9xl transform -rotate-12">menu_book</span>
+                        </div>
+
+                        <div class="bg-white dark:bg-slate-900 p-8 rounded-[32px] border border-slate-200 dark:border-slate-800">
+                            <h4 class="font-display font-black text-lg text-slate-900 dark:text-white mb-6 uppercase tracking-tighter">🔔 Notifications</h4>
+                            <div class="space-y-6">
+                                <div class="flex gap-4">
+                                    <div class="h-2 w-2 rounded-full bg-uiecc-red mt-1 flex-none animate-pulse"></div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Votre prêt <span class="font-bold text-slate-900 dark:text-white">"1984"</span> arrive à échéance dans 4 jours.</p>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="h-2 w-2 rounded-full bg-uiecc-green mt-1 flex-none"></div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Le livre <span class="font-bold text-slate-900 dark:text-white">"Dune"</span> est maintenant disponible.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hidden sections for tab switching -->
+                <div id="section-loans" class="hidden animate-fade-in">
+                    <h3 class="text-2xl font-black font-display text-slate-900 dark:text-white mb-8">Historique des <span class="text-uiecc-green italic">Emprunts</span></h3>
+                    <div class="bg-white dark:bg-slate-900 rounded-[32px] p-8 border border-slate-200 dark:border-slate-800 text-center py-24">
+                        <span class="material-symbols-outlined text-6xl text-slate-200 mb-4">history</span>
+                        <p class="text-slate-500 font-bold italic">Bientôt disponible dans votre espace.</p>
+                    </div>
+                </div>
+
+                <div id="section-favorites" class="hidden animate-fade-in">
+                    <h3 class="text-2xl font-black font-display text-slate-900 dark:text-white mb-8">Mes <span class="text-uiecc-red italic">Favoris</span></h3>
+                    <div class="bg-white dark:bg-slate-900 rounded-[32px] p-8 border border-slate-200 dark:border-slate-800 text-center py-24">
+                        <span class="material-symbols-outlined text-6xl text-uiecc-red/20 mb-4">favorite</span>
+                        <p class="text-slate-500 font-bold italic">Vous n'avez pas encore de favoris.</p>
+                    </div>
+                </div>
+
+                <div id="section-profile" class="hidden animate-fade-in">
+                    <h3 class="text-2xl font-black font-display text-slate-900 dark:text-white mb-8">Mon <span class="text-uiecc-green italic">Profil</span></h3>
+                    <div class="bg-white dark:bg-slate-900 rounded-[32px] p-8 border border-slate-200 dark:border-slate-800 max-w-2xl">
+                         <div class="flex items-center gap-6 mb-12">
+                            <div class="h-24 w-24 rounded-[32px] bg-uiecc-green flex items-center justify-center text-white text-4xl font-black shadow-xl">LE</div>
+                            <div>
+                                <h4 class="text-2xl font-black text-slate-900 dark:text-white leading-none mb-1">Loic Etoundi</h4>
+                                <p class="text-sm font-bold text-slate-400 uppercase tracking-widest leading-none">Étudiant à l'UIECC</p>
+                            </div>
+                         </div>
+                         <div class="space-y-6">
+                            <div class="grid grid-cols-2 gap-6">
+                                <div>
+                                    <label class="text-[10px] font-black uppercase text-slate-400 block mb-2">Email</label>
+                                    <p class="font-bold text-slate-900 dark:text-white">loic.etoundi@uiecc.org</p>
+                                </div>
+                                <div>
+                                    <label class="text-[10px] font-black uppercase text-slate-400 block mb-2">Téléphone</label>
+                                    <p class="font-bold text-slate-900 dark:text-white">+237 657 50 05 60</p>
+                                </div>
+                            </div>
+                            <button class="px-8 py-4 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white font-bold rounded-2xl hover:bg-uiecc-green hover:text-white transition-all">Modifier mes informations</button>
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Mobile Bottom Nav -->
+        <nav class="lg:hidden fixed bottom-6 left-6 right-6 h-16 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl z-50 flex items-center justify-around px-2">
+            <button onclick="switchTab('dashboard')" class="p-3 text-uiecc-green flex flex-col items-center gap-0.5" id="mobile-tab-dashboard">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="text-[8px] font-black uppercase">Home</span>
+            </button>
+            <button onclick="switchTab('loans')" class="p-3 text-slate-400 flex flex-col items-center gap-0.5" id="mobile-tab-loans">
+                <span class="material-symbols-outlined">book_4</span>
+                <span class="text-[8px] font-black uppercase">Livres</span>
+            </button>
+            <button onclick="switchTab('favorites')" class="p-3 text-slate-400 flex flex-col items-center gap-0.5">
+                <span class="material-symbols-outlined">favorite</span>
+                <span class="text-[8px] font-black uppercase">Favoris</span>
+            </button>
+            <button onclick="switchTab('profile')" class="p-3 text-slate-400 flex flex-col items-center gap-0.5" id="mobile-tab-profile">
+                <span class="material-symbols-outlined">person</span>
+                <span class="text-[8px] font-black uppercase">Profil</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

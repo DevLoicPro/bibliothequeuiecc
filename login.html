@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html class="light" lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Connexion - Bibliothèque UIECC</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "uiecc-green": "#009640",
+                        "uiecc-red": "#e30613",
+                        "uiecc-yellow": "#ffd700",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"],
+                        "body": ["Outfit", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 font-body transition-colors duration-300">
+    <div class="min-h-screen flex items-center justify-center p-6 relative overflow-hidden">
+        <!-- Abstract Background Blobs -->
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-uiecc-green/10 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-uiecc-red/5 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/2"></div>
+
+        <div class="w-full max-w-md relative z-10">
+            <!-- Logo -->
+            <div class="flex flex-col items-center mb-10">
+                <a href="index.html" class="flex flex-col items-center group">
+                    <img src="assets/icons/image.png" alt="UIECC Logo" class="h-16 w-auto mb-4 group-hover:scale-105 transition-transform duration-500">
+                    <div class="text-center">
+                        <h1 class="font-display text-2xl font-black text-uiecc-green dark:text-white uppercase leading-none tracking-tighter">UIECC</h1>
+                        <p class="text-[10px] font-bold tracking-[0.3em] text-uiecc-red dark:text-uiecc-yellow uppercase">Bibliothèque</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-[40px] shadow-2xl border border-slate-100 dark:border-slate-800 p-10 backdrop-blur-xl">
+                <div class="mb-10 text-center">
+                    <h2 class="text-3xl font-black font-display text-slate-900 dark:text-white mb-2">Bon retour !</h2>
+                    <p class="text-slate-500 dark:text-slate-400">Accédez à votre espace numérique</p>
+                </div>
+
+                <form action="dashboard-user.html" class="space-y-6">
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">Email Institutionnel</label>
+                        <div class="relative">
+                            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl">person</span>
+                            <input type="email" required placeholder="nom.prenom@uiecc.org" class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl pl-12 pr-4 py-4 focus:ring-2 ring-uiecc-green text-slate-900 dark:text-white transition-all">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center px-1">
+                            <label class="text-xs font-bold uppercase tracking-widest text-slate-400">Mot de passe</label>
+                            <a href="#" class="text-xs font-bold text-uiecc-green hover:underline">Oublié ?</a>
+                        </div>
+                        <div class="relative">
+                            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl">lock</span>
+                            <input type="password" required placeholder="••••••••" class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl pl-12 pr-4 py-4 focus:ring-2 ring-uiecc-green text-slate-900 dark:text-white transition-all">
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 px-1">
+                        <input type="checkbox" id="remember" class="rounded-md border-slate-300 text-uiecc-green focus:ring-uiecc-green">
+                        <label for="remember" class="text-sm font-medium text-slate-600 dark:text-slate-400">Se souvenir de moi</label>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 bg-uiecc-green text-white font-bold rounded-2xl shadow-lg shadow-uiecc-green/20 hover:bg-uiecc-green/90 transition-all transform hover:scale-[1.02] active:scale-95">
+                        Se connecter
+                    </button>
+                </form>
+
+                <div class="mt-10 pt-10 border-t border-slate-100 dark:border-slate-800 text-center">
+                    <p class="text-slate-500 dark:text-slate-400 text-sm">
+                        Pas encore inscrit ? 
+                        <a href="signup.html" class="text-uiecc-green font-bold hover:underline ml-1">Créer un compte</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Admin Shortcut Placeholder -->
+            <div class="mt-8 text-center">
+                <a href="dashboard-admin.html" class="text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-uiecc-red transition-colors">Portail Administrateur</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="fixed bottom-8 right-8 p-4 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 transition-all hover:scale-110">
+        <span class="material-symbols-outlined dark:hidden">dark_mode</span>
+        <span class="material-symbols-outlined hidden dark:block">light_mode</span>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>

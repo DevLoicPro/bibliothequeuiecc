@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html class="light" lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Administration - Bibliothèque UIECC</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "uiecc-green": "#009640",
+                        "uiecc-red": "#e30613",
+                        "uiecc-yellow": "#ffd700",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"],
+                        "body": ["Outfit", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 font-body transition-colors duration-300">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="w-72 bg-slate-900 border-r border-slate-800 flex flex-col fixed inset-y-0 z-40 transition-transform -translate-x-full lg:translate-x-0" id="sidebar">
+            <div class="p-8 border-b border-slate-800">
+                <a href="index.html" class="flex items-center gap-3">
+                    <img src="assets/icons/image.png" alt="UIECC Logo" class="h-10 w-auto">
+                    <div>
+                        <h1 class="font-display text-xl font-black text-white uppercase leading-none">UIECC</h1>
+                        <p class="text-[8px] font-bold tracking-widest text-uiecc-yellow uppercase">Administration</p>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="flex-grow p-6 space-y-2">
+                <p class="px-4 text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-4">Principal</p>
+                <a href="#" class="flex items-center gap-4 px-4 py-3 rounded-2xl bg-uiecc-green text-white font-bold shadow-lg shadow-uiecc-green/20" onclick="showAdminSection('stats')">
+                    <span class="material-symbols-outlined">analytics</span>
+                    Statistiques
+                </a>
+                <a href="#" class="flex items-center gap-4 px-4 py-3 rounded-2xl text-slate-400 font-bold hover:bg-white/5 hover:text-white transition-all" onclick="showAdminSection('books')">
+                    <span class="material-symbols-outlined">library_books</span>
+                    Livres
+                </a>
+                <a href="#" class="flex items-center gap-4 px-4 py-3 rounded-2xl text-slate-400 font-bold hover:bg-white/5 hover:text-white transition-all" onclick="showAdminSection('exams')">
+                    <span class="material-symbols-outlined">history_edu</span>
+                    Épreuves
+                </a>
+                <a href="#" class="flex items-center gap-4 px-4 py-3 rounded-2xl text-slate-400 font-bold hover:bg-white/5 hover:text-white transition-all" onclick="showAdminSection('users')">
+                    <span class="material-symbols-outlined">group</span>
+                    Utilisateurs
+                </a>
+                <a href="#" class="flex items-center gap-4 px-4 py-3 rounded-2xl text-slate-400 font-bold hover:bg-white/5 hover:text-white transition-all">
+                    <span class="material-symbols-outlined">assignment_return</span>
+                    Retours & Prêts
+                </a>
+                
+                <div class="pt-6 mt-6 border-t border-slate-800">
+                    <p class="px-4 text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-4">Contenu</p>
+                    <a href="#" class="flex items-center gap-4 px-4 py-3 rounded-2xl text-slate-400 font-bold hover:bg-white/5 hover:text-white transition-all">
+                        <span class="material-symbols-outlined">newspaper</span>
+                        Actualités
+                    </a>
+                    <a href="#" class="flex items-center gap-4 px-4 py-3 rounded-2xl text-slate-400 font-bold hover:bg-white/5 hover:text-white transition-all">
+                        <span class="material-symbols-outlined">settings</span>
+                        Configuration
+                    </a>
+                </div>
+            </nav>
+
+            <div class="p-6">
+                <a href="login.html" class="flex items-center gap-4 px-4 py-3 rounded-2xl text-uiecc-red font-bold bg-uiecc-red/10 border border-uiecc-red/20 hover:bg-uiecc-red hover:text-white transition-all text-sm uppercase tracking-widest">
+                    <span class="material-symbols-outlined">logout</span>
+                    Quitter
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-grow lg:ml-72 bg-slate-50 dark:bg-slate-950 min-h-screen pb-24 lg:pb-8">
+            <header class="h-20 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 px-4 md:px-8 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <h2 class="text-lg md:text-xl font-black font-display text-slate-900 dark:text-white uppercase tracking-tighter">Console <span class="text-uiecc-red">Admin</span></h2>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <div class="hidden sm:flex items-center gap-2 bg-slate-100 dark:bg-slate-800 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700">
+                        <span class="w-2 h-2 bg-uiecc-green rounded-full animate-pulse"></span>
+                        <span class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase">Système En Ligne</span>
+                    </div>
+                    <div class="flex items-center gap-3 md:pl-6 md:border-l border-slate-200 dark:border-slate-800">
+                        <div class="text-right hidden sm:block">
+                            <p class="text-xs font-black text-slate-900 dark:text-white leading-tight">Administrateur</p>
+                            <p class="text-[10px] font-bold text-uiecc-red uppercase tracking-tighter">Accès Total</p>
+                        </div>
+                        <div class="h-10 w-10 rounded-xl bg-uiecc-red flex items-center justify-center text-white font-black text-sm shadow-lg shadow-uiecc-red/20 text-white">AD</div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="p-8">
+                <!-- Statistics Section -->
+                <div id="admin-stats" class="admin-section animate-fade-in">
+                    <!-- Summary Stats -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 mb-12">
+                        <div class="bg-white dark:bg-slate-900 p-6 rounded-[32px] border border-slate-200 dark:border-slate-800">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="h-12 w-12 rounded-2xl bg-blue-500/10 flex items-center justify-center text-blue-500">
+                                    <span class="material-symbols-outlined">group</span>
+                                </div>
+                                <span class="text-xs font-bold text-uiecc-green">+12%</span>
+                            </div>
+                            <p class="text-3xl font-black text-slate-900 dark:text-white mb-1">1,245</p>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Utilisateurs Actifs</p>
+                        </div>
+                        <div class="bg-white dark:bg-slate-900 p-6 rounded-[32px] border border-slate-200 dark:border-slate-800">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="h-12 w-12 rounded-2xl bg-uiecc-green/10 flex items-center justify-center text-uiecc-green">
+                                    <span class="material-symbols-outlined">library_books</span>
+                                </div>
+                                <span class="text-xs font-bold text-uiecc-green">+54</span>
+                            </div>
+                            <p class="text-3xl font-black text-slate-900 dark:text-white mb-1">12,850</p>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Total Ouvrages</p>
+                        </div>
+                        <div class="bg-white dark:bg-slate-900 p-6 rounded-[32px] border border-slate-200 dark:border-slate-800">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="h-12 w-12 rounded-2xl bg-uiecc-yellow/10 flex items-center justify-center text-uiecc-yellow text-uiecc-green">
+                                    <span class="material-symbols-outlined">assignment_return</span>
+                                </div>
+                                <span class="text-xs font-bold text-uiecc-red">-2%</span>
+                            </div>
+                            <p class="text-3xl font-black text-slate-900 dark:text-white mb-1">456</p>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Prêts en cours</p>
+                        </div>
+                        <div class="bg-white dark:bg-slate-900 p-6 rounded-[32px] border border-slate-200 dark:border-slate-800">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="h-12 w-12 rounded-2xl bg-uiecc-red/10 flex items-center justify-center text-uiecc-red">
+                                    <span class="material-symbols-outlined">pending_actions</span>
+                                </div>
+                                <span class="text-xs font-bold text-uiecc-red">+5</span>
+                            </div>
+                            <p class="text-3xl font-black text-slate-900 dark:text-white mb-1">12</p>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Retards Critiques</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 xl:grid-cols-3 gap-12">
+                        <!-- Recent Activity -->
+                        <div class="xl:col-span-2">
+                            <h3 class="text-2xl font-black font-display text-slate-900 dark:text-white mb-8 px-2">Dernières <span class="text-uiecc-red italic">Activités</span></h3>
+                            <div class="bg-white dark:bg-slate-900 rounded-[32px] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                                <div class="p-6 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
+                                    <p class="text-sm font-bold text-slate-900 dark:text-white">Opérations de prêt</p>
+                                    <button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors">
+                                        <span class="material-symbols-outlined text-sm">more_horiz</span>
+                                    </button>
+                                </div>
+                                <div class="p-6">
+                                    <div class="space-y-6">
+                                        <div class="flex items-center gap-6">
+                                            <div class="h-10 w-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 font-black text-[10px]">LE</div>
+                                            <div class="flex-grow">
+                                                <p class="text-sm text-slate-900 dark:text-white italic"><span class="font-bold">Loic Etoundi</span> a emprunté <span class="font-bold text-uiecc-green">"L'Étranger"</span></p>
+                                                <p class="text-[10px] text-slate-400 uppercase font-black tracking-tighter">Il y a 10 minutes</p>
+                                            </div>
+                                            <span class="px-3 py-1 bg-uiecc-green/10 text-uiecc-green text-[8px] font-bold rounded-full uppercase tracking-widest">Nouveau</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Controls -->
+                        <div>
+                            <h3 class="text-2xl font-black font-display text-slate-900 dark:text-white mb-8 px-2">Actions <span class="text-uiecc-green italic">Rapides</span></h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-4 px-2">
+                                <button onclick="openPublishModal('book')" class="flex items-center gap-4 p-5 bg-uiecc-green text-white rounded-[28px] font-bold shadow-xl shadow-uiecc-green/20 hover:scale-[1.02] active:scale-95 transition-all group w-full">
+                                    <div class="h-10 w-10 rounded-xl bg-white/20 flex items-center justify-center group-hover:rotate-12 transition-transform">
+                                        <span class="material-symbols-outlined">library_add</span>
+                                    </div>
+                                    <span class="text-sm">Publier un livre</span>
+                                </button>
+                                <button onclick="openPublishModal('exam')" class="flex items-center gap-4 p-5 bg-slate-900 dark:bg-slate-800 text-white rounded-[28px] font-bold shadow-xl hover:scale-[1.02] active:scale-95 transition-all group w-full">
+                                    <div class="h-10 w-10 rounded-xl bg-white/10 flex items-center justify-center group-hover:rotate-12 transition-transform">
+                                        <span class="material-symbols-outlined">post_add</span>
+                                    </div>
+                                    <span class="text-sm">Publier une épreuve</span>
+                                </button>
+                                <button class="flex items-center gap-4 p-5 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-[28px] font-bold border border-slate-200 dark:border-slate-800 hover:scale-[1.02] active:scale-95 transition-all group w-full">
+                                    <div class="h-10 w-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center group-hover:rotate-12 transition-transform">
+                                        <span class="material-symbols-outlined">group_add</span>
+                                    </div>
+                                    <span class="text-sm">Nouvel Utilisateur</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Books Management Section -->
+                <div id="admin-books" class="admin-section hidden animate-fade-in">
+                    <div class="flex items-center justify-between mb-8 px-2">
+                        <h3 class="text-2xl font-black font-display text-slate-900 dark:text-white">Gestion de la <span class="text-uiecc-green italic">Bibliothèque</span></h3>
+                        <button onclick="openPublishModal('book')" class="px-6 py-3 bg-uiecc-green text-white font-bold rounded-xl text-sm shadow-lg">Ajouter un livre</button>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 rounded-[32px] border border-slate-200 dark:border-slate-800 overflow-hidden">
+                        <table class="w-full text-left">
+                            <thead class="bg-slate-50 dark:bg-slate-800/50">
+                                <tr>
+                                    <th class="px-8 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Titre</th>
+                                    <th class="px-8 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Auteur</th>
+                                    <th class="px-8 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Disponibilité</th>
+                                    <th class="px-8 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+                                    <td class="px-8 py-4">
+                                        <p class="text-sm font-bold text-slate-900 dark:text-white">L'Étranger</p>
+                                        <p class="text-[10px] text-slate-400">Classique</p>
+                                    </td>
+                                    <td class="px-8 py-4 text-xs font-medium text-slate-600 dark:text-slate-400">Albert Camus</td>
+                                    <td class="px-8 py-4 text-xs font-black text-uiecc-green">45 ex.</td>
+                                    <td class="px-8 py-4 text-right space-x-2">
+                                        <button class="p-2 text-slate-400 hover:text-uiecc-green"><span class="material-symbols-outlined text-xl">edit</span></button>
+                                        <button class="p-2 text-slate-400 hover:text-uiecc-red"><span class="material-symbols-outlined text-xl">delete</span></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Exams Management Section -->
+                <div id="admin-exams" class="admin-section hidden animate-fade-in">
+                    <div class="flex items-center justify-between mb-8 px-2">
+                        <h3 class="text-2xl font-black font-display text-slate-900 dark:text-white">Archives des <span class="text-uiecc-red italic">Épreuves</span></h3>
+                        <button onclick="openPublishModal('exam')" class="px-6 py-3 bg-slate-900 text-white font-bold rounded-xl text-sm shadow-lg">Nouvelle épreuve</button>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 rounded-[32px] border border-slate-200 dark:border-slate-800 overflow-hidden">
+                        <table class="w-full text-left">
+                            <thead class="bg-slate-50 dark:bg-slate-800/50">
+                                <tr>
+                                    <th class="px-8 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Matière</th>
+                                    <th class="px-8 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Année</th>
+                                    <th class="px-8 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Niveau</th>
+                                    <th class="px-8 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+                                    <td class="px-8 py-4">
+                                        <p class="text-sm font-bold text-slate-900 dark:text-white">Algorithmique</p>
+                                        <p class="text-[10px] text-slate-400">Examen Final</p>
+                                    </td>
+                                    <td class="px-8 py-4 text-xs font-medium text-slate-600 dark:text-slate-400">2022-2023</td>
+                                    <td class="px-8 py-4 text-xs font-black text-uiecc-green">Licence 2</td>
+                                    <td class="px-8 py-4 text-right space-x-2">
+                                        <button class="p-2 text-slate-400 hover:text-uiecc-green"><span class="material-symbols-outlined text-xl">file_download</span></button>
+                                        <button class="p-2 text-slate-400 hover:text-uiecc-red"><span class="material-symbols-outlined text-xl">delete</span></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Publish Modal -->
+                <div id="publish-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-6">
+                    <div id="publish-overlay" class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+                    <div class="relative bg-white dark:bg-slate-900 w-full max-w-xl rounded-[40px] shadow-2xl border border-slate-100 dark:border-slate-800 p-10">
+                        <button onclick="closePublishModal()" class="absolute top-8 right-8 text-slate-400 hover:text-uiecc-red transition-colors">
+                            <span class="material-symbols-outlined text-3xl">close</span>
+                        </button>
+                        <h4 id="publish-modal-title" class="text-3xl font-black font-display text-slate-900 dark:text-white mb-8 px-2 uppercase tracking-tighter">Publier</h4>
+                        
+                        <form id="publish-form" class="space-y-6">
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">Titre / Nom du sujet</label>
+                                <input type="text" required placeholder="Titre de l'ouvrage ou de l'épreuve" class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl px-6 py-4 focus:ring-2 ring-uiecc-green text-slate-900 dark:text-white transition-all">
+                            </div>
+                            <div class="grid grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label class="text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">Catégorie</label>
+                                    <select class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl px-6 py-4 focus:ring-2 ring-uiecc-green text-slate-900 dark:text-white transition-all">
+                                        <option>Informatique</option>
+                                        <option>Droit</option>
+                                        <option>Économie</option>
+                                        <option>Médecine</option>
+                                    </select>
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">Date / Année</label>
+                                    <input type="text" placeholder="Ex: 2023" class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl px-6 py-4 focus:ring-2 ring-uiecc-green text-slate-900 dark:text-white transition-all">
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">Fichier (PDF / Image)</label>
+                                <div class="border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-2xl p-8 flex flex-col items-center justify-center text-slate-400 hover:border-uiecc-green hover:text-uiecc-green transition-all cursor-pointer">
+                                    <span class="material-symbols-outlined text-4xl mb-2">upload_file</span>
+                                    <p class="text-xs font-bold">Cliquez pour téléverser votre fichier</p>
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full py-4 bg-uiecc-green text-white font-bold rounded-2xl shadow-lg shadow-uiecc-green/20 hover:scale-[1.02] active:scale-95 transition-all">Publier maintenant</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Mobile Bottom Nav (Admin) -->
+        <nav class="lg:hidden fixed bottom-6 left-6 right-6 h-16 bg-slate-900/95 backdrop-blur-xl border border-slate-800 rounded-3xl shadow-2xl z-50 flex items-center justify-around px-2">
+            <button onclick="showAdminSection('stats')" class="p-3 text-uiecc-green flex flex-col items-center gap-0.5" id="mobile-tab-admin-stats">
+                <span class="material-symbols-outlined">analytics</span>
+                <span class="text-[8px] font-black uppercase">Stats</span>
+            </button>
+            <button onclick="showAdminSection('books')" class="p-3 text-slate-400 flex flex-col items-center gap-0.5" id="mobile-tab-admin-books">
+                <span class="material-symbols-outlined">library_books</span>
+                <span class="text-[8px] font-black uppercase">Livres</span>
+            </button>
+            
+            <!-- Quick Add Floating Action -->
+            <button onclick="openPublishModal('book')" class="h-14 w-14 mb-10 bg-uiecc-green text-white rounded-2xl shadow-xl shadow-uiecc-green/40 flex items-center justify-center transform active:scale-90 transition-transform">
+                <span class="material-symbols-outlined text-3xl">add</span>
+            </button>
+
+            <button onclick="showAdminSection('exams')" class="p-3 text-slate-400 flex flex-col items-center gap-0.5" id="mobile-tab-admin-exams">
+                <span class="material-symbols-outlined">history_edu</span>
+                <span class="text-[8px] font-black uppercase">Épreuves</span>
+            </button>
+            <button onclick="showAdminSection('users')" class="p-3 text-slate-400 flex flex-col items-center gap-0.5" id="mobile-tab-admin-users">
+                <span class="material-symbols-outlined">group</span>
+                <span class="text-[8px] font-black uppercase">Users</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Section Switching
+        function showAdminSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.admin-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            // Show target
+            const target = document.getElementById('admin-' + sectionId);
+            if (target) target.classList.remove('hidden');
+
+            // Update sidebar active state
+            document.querySelectorAll('aside nav a').forEach(link => {
+                link.classList.remove('bg-uiecc-green', 'text-white');
+                link.classList.add('text-slate-400');
+            });
+            
+            // Handle context (sidebar click vs bottom nav click)
+            if (event && event.currentTarget && event.currentTarget.tagName === 'A') {
+                event.currentTarget.classList.add('bg-uiecc-green', 'text-white');
+                event.currentTarget.classList.remove('text-slate-400');
+            }
+
+            // Update bottom nav active state
+            const sections = ['stats', 'books', 'exams', 'users'];
+            sections.forEach(sec => {
+                const mobileTab = document.getElementById('mobile-tab-admin-' + sec);
+                if (mobileTab) {
+                    if (sec === sectionId) {
+                        mobileTab.classList.remove('text-slate-400');
+                        mobileTab.classList.add('text-uiecc-green');
+                    } else {
+                        mobileTab.classList.add('text-slate-400');
+                        mobileTab.classList.remove('text-uiecc-green');
+                    }
+                }
+            });
+
+            // Close sidebar on mobile
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar && window.innerWidth < 1024) sidebar.classList.add('-translate-x-full');
+        }
+
+        // Publish Modal Logic
+        const publishModal = document.getElementById('publish-modal');
+        function openPublishModal(type) {
+            const title = document.getElementById('publish-modal-title');
+            if (type === 'book') {
+                title.textContent = 'Publier un Livre';
+            } else {
+                title.textContent = 'Publier une Épreuve';
+            }
+            publishModal.classList.remove('hidden');
+        }
+        function closePublishModal() {
+            publishModal.classList.add('hidden');
+        }
+        
+        document.getElementById('publish-overlay').addEventListener('click', closePublishModal);
+        document.getElementById('publish-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Publication réussie ! L\'élément a été ajouté à la base de données.');
+            closePublishModal();
+        });
+    </script>
+</body>
+</html>

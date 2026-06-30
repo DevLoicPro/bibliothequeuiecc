@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html class="light" lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Bibliothèque UIECC - Portail de la Connaissance</title>
+    <meta name="description" content="Portail numérique de la bibliothèque de l'Université Inter-État Cameroun-Congo. Accédez à notre vaste catalogue de livres, ressources numériques et services académiques.">
+    
+    <!-- Tailwind CSS with Plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "uiecc-green": "#009640",
+                        "uiecc-red": "#e30613",
+                        "uiecc-yellow": "#ffd700",
+                        "primary": "#009640", // Using green as primary
+                        "secondary": "#e30613",
+                        "accent": "#ffd700",
+                        "background-light": "#fdfdfd",
+                        "background-dark": "#0f172a",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"],
+                        "body": ["Outfit", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "pill": "9999px",
+                    },
+                    boxShadow: {
+                        'premium': '0 10px 30px -10px rgba(0, 150, 64, 0.2)',
+                        'premium-hover': '0 20px 40px -15px rgba(0, 150, 64, 0.3)',
+                    }
+                },
+            },
+        }
+    </script>
+
+    <!-- External Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200 antialiased">
+    <div class="relative flex min-h-screen flex-col">
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 z-[60] bg-white dark:bg-slate-900 translate-x-full transition-transform duration-500 lg:hidden flex flex-col p-8">
+            <div class="flex justify-between items-center mb-12">
+                <img src="assets/icons/image.png" alt="Logo" class="h-10">
+                <button id="close-menu" class="p-2 text-slate-900 dark:text-white">
+                    <span class="material-symbols-outlined text-3xl">close</span>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-6 text-2xl font-black font-display">
+                <a href="#catalogue" class="hover:text-uiecc-green">Catalogue</a>
+                <a href="#ressources" class="hover:text-uiecc-green">Ressources</a>
+                <a href="#services" class="hover:text-uiecc-green">Services</a>
+                <a href="#news" class="hover:text-uiecc-green">Actualités</a>
+            </nav>
+            <div class="mt-auto flex flex-col gap-4">
+                <a href="login.html" class="w-full py-4 text-center text-uiecc-green border-2 border-uiecc-green font-bold rounded-2xl">Connexion</a>
+                <a href="signup.html" class="w-full py-4 text-center bg-uiecc-green text-white font-bold rounded-2xl">S'inscrire</a>
+            </div>
+        </div>
+
+        <!-- TopNavBar -->
+        <header class="sticky top-0 z-50 glass-nav border-b border-slate-200/50 dark:border-slate-800/50 transition-all duration-300">
+            <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+                <div class="flex items-center gap-3">
+                    <img src="assets/icons/image.png" alt="UIECC Logo" class="h-10 w-auto">
+                    <div class="flex flex-col">
+                        <h1 class="font-display text-xl font-black leading-tight tracking-tight text-uiecc-green dark:text-white uppercase">UIECC</h1>
+                        <p class="text-[10px] font-bold tracking-widest text-uiecc-red dark:text-uiecc-yellow leading-none">BIBLIOTHÈQUE</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="#catalogue" class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary transition-colors">Catalogue</a>
+                    <a href="#ressources" class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary transition-colors">Ressources</a>
+                    <a href="#services" class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary transition-colors">Services</a>
+                    <a href="#news" class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary transition-colors">Actualités</a>
+                </nav>
+
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <button id="theme-toggle" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                        <span class="material-symbols-outlined dark:hidden">dark_mode</span>
+                        <span class="material-symbols-outlined hidden dark:block">light_mode</span>
+                    </button>
+                    <div class="hidden sm:flex gap-3">
+                        <a href="login.html" class="px-5 py-2.5 rounded-lg text-sm font-bold text-uiecc-green hover:bg-uiecc-green/5 transition-colors">Connexion</a>
+                        <a href="signup.html" class="px-5 py-2.5 rounded-lg text-sm font-bold bg-uiecc-green text-white shadow-premium hover:shadow-premium-hover hover:bg-uiecc-green/90 transition-all">S'inscrire</a>
+                    </div>
+                    <button id="open-menu" class="lg:hidden p-2 text-slate-900 dark:text-white">
+                        <span class="material-symbols-outlined text-3xl">menu</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-grow">
+            <!-- HeroSection -->
+            <section class="relative overflow-hidden pt-12 pb-24 lg:pt-20 lg:pb-32">
+                <div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_right,rgba(0,150,64,0.1),transparent_50%)]"></div>
+                <div class="mx-auto max-w-7xl px-6">
+                    <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+                        <div class="flex-1 text-center lg:text-left animate-fade-in">
+                            <span class="inline-block px-4 py-1.5 rounded-full bg-uiecc-green/10 text-uiecc-green text-xs font-bold uppercase tracking-wider mb-6">Université Inter-État Cameroun-Congo</span>
+                            <h2 class="font-display text-5xl lg:text-7xl font-black leading-tight text-slate-900 dark:text-white mb-8 tracking-tighter">
+                                Votre portail vers la <span class="text-uiecc-green">connaissance</span> infinie
+                            </h2>
+                            <p class="text-lg text-slate-600 dark:text-slate-400 mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                                Accédez à des milliers de ressources académiques, de recherches de pointe et de littérature classique. Le savoir n'a plus de frontières.
+                            </p>
+                            
+                            <div class="max-w-2xl mx-auto lg:mx-0">
+                                <form id="search-form" class="relative group">
+                                    <div class="flex flex-col sm:flex-row gap-3 p-2 rounded-2xl bg-white dark:bg-slate-900 shadow-2xl border border-slate-200/50 dark:border-slate-800/50 transition-all group-focus-within:ring-2 ring-uiecc-green/20">
+                                        <div class="flex-grow flex items-center px-4">
+                                            <span class="material-symbols-outlined text-slate-400 mr-3">search</span>
+                                            <input type="text" placeholder="Titre, auteur, mot-clé..." class="w-full bg-transparent border-none focus:ring-0 text-slate-900 dark:text-white placeholder:text-slate-400">
+                                        </div>
+                                        <button type="submit" class="sm:px-8 py-4 rounded-xl bg-uiecc-green text-white font-bold hover:bg-uiecc-green/90 transition-all shadow-lg shadow-uiecc-green/20">
+                                            Rechercher
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        
+                        <div class="flex-1 relative animate-fade-in" style="animation-delay: 0.2s">
+                            <div class="relative rounded-3xl overflow-hidden shadow-2xl border-8 border-white dark:border-slate-800 rotate-2 hover:rotate-0 transition-transform duration-500">
+                                <img src="assets/images/image.jpg" alt="UIECC Campus" class="w-full h-[450px] object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent"></div>
+                            </div>
+                            <!-- Floating Card -->
+                            <div class="absolute -bottom-6 -left-6 bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-700 max-w-[240px] -rotate-3 hover:rotate-0 transition-all">
+                                <div class="flex gap-4 items-center">
+                                    <div class="h-12 w-12 rounded-full bg-uiecc-yellow flex items-center justify-center text-uiecc-green">
+                                        <span class="material-symbols-outlined font-bold">book</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-500 flex items-center gap-1 uppercase tracking-tighter">Collections</p>
+                                        <p class="text-xl font-black text-slate-900 dark:text-white">12,450+</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats/Benefits -->
+            <section class="py-12 bg-slate-50 dark:bg-slate-900/50 border-y border-slate-200/50 dark:border-slate-800/50">
+                <div class="mx-auto max-w-7xl px-6 grid grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="text-3xl font-black text-uiecc-green mb-1">50k+</div>
+                        <div class="text-sm font-bold text-slate-500 uppercase tracking-widest">Ouvrages</div>
+                    </div>
+                    <div class="flex flex-col items-center text-center">
+                        <div class="text-3xl font-black text-uiecc-red mb-1">200+</div>
+                        <div class="text-sm font-bold text-slate-500 uppercase tracking-widest">Abonnements</div>
+                    </div>
+                    <div class="flex flex-col items-center text-center">
+                        <div class="text-3xl font-black text-uiecc-green mb-1">24/7</div>
+                        <div class="text-sm font-bold text-slate-500 uppercase tracking-widest">Accès Numérique</div>
+                    </div>
+                    <div class="flex flex-col items-center text-center">
+                        <div class="text-3xl font-black text-uiecc-yellow mb-1">10k+</div>
+                        <div class="text-sm font-bold text-slate-500 uppercase tracking-widest">Utilisateurs</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Access / Categories -->
+            <section id="services" class="py-24 mx-auto max-w-7xl px-6">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                    <div class="max-w-xl">
+                        <h3 class="font-display text-4xl font-black text-slate-900 dark:text-white mb-4">Explorez nos <span class="text-uiecc-green italic">domaines</span></h3>
+                        <p class="text-slate-600 dark:text-slate-400">Naviguez à travers nos différentes facultés et trouvez les ressources spécifiques à votre cursus.</p>
+                    </div>
+                    <a href="#" class="group flex items-center gap-2 text-uiecc-green font-bold text-sm uppercase tracking-wider">
+                        Toutes les ressources
+                        <span class="material-symbols-outlined transition-transform group-hover:translate-x-2">arrow_forward</span>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Category Card -->
+                    <div class="group card-hover p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 hover:shadow-premium transition-all cursor-pointer">
+                        <div class="h-16 w-16 rounded-2xl bg-uiecc-green/10 flex items-center justify-center text-uiecc-green mb-8 group-hover:bg-uiecc-green group-hover:text-white transition-colors duration-500">
+                            <span class="material-symbols-outlined text-4xl">science</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Sciences & Technologies</h4>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">Informatique, mathématiques, physique et ingénierie.</p>
+                    </div>
+
+                    <div class="group card-hover p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 hover:shadow-premium transition-all cursor-pointer">
+                        <div class="h-16 w-16 rounded-2xl bg-uiecc-red/10 flex items-center justify-center text-uiecc-red mb-8 group-hover:bg-uiecc-red group-hover:text-white transition-colors duration-500">
+                            <span class="material-symbols-outlined text-4xl">gavel</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Droit & Sc. Politiques</h4>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">Jurisprudence, traités internationaux et sciences administratives.</p>
+                    </div>
+
+                    <div class="group card-hover p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 hover:shadow-premium transition-all cursor-pointer">
+                        <div class="h-16 w-16 rounded-2xl bg-uiecc-yellow/10 flex items-center justify-center text-uiecc-yellow mb-8 group-hover:bg-uiecc-yellow group-hover:text-white transition-colors duration-500 text-uiecc-green">
+                            <span class="material-symbols-outlined text-4xl">history_edu</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Lettres & Langues</h4>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">Littérature comparée, linguistique et arts de la scène.</p>
+                    </div>
+
+                    <div class="group card-hover p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 hover:shadow-premium transition-all cursor-pointer">
+                        <div class="h-16 w-16 rounded-2xl bg-blue-500/10 flex items-center justify-center text-blue-500 mb-8 group-hover:bg-blue-500 group-hover:text-white transition-colors duration-500">
+                            <span class="material-symbols-outlined text-4xl">monitoring</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Gestion & Economie</h4>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">Marketing, finance d'entreprise et économie de la santé.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Digital Services / Features -->
+            <section id="digital-services" class="py-24 bg-gradient-to-br from-uiecc-green to-[#007a33] text-white relative overflow-hidden">
+                <div class="absolute inset-0 opacity-10">
+                    <div class="absolute top-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+                    <div class="absolute bottom-0 right-0 w-96 h-96 bg-uiecc-yellow rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+                </div>
+                
+                <div class="mx-auto max-w-7xl px-6 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                        <div>
+                            <span class="inline-block px-4 py-1.5 rounded-full bg-white/10 text-uiecc-yellow text-xs font-bold uppercase tracking-wider mb-6">Innovation & Accessibilité</span>
+                            <h3 class="font-display text-4xl lg:text-5xl font-black mb-8 leading-tight">La bibliothèque <span class="text-uiecc-yellow italic">partout</span> avec vous</h3>
+                            <p class="text-lg text-white/80 mb-10 leading-relaxed">
+                                Notre plateforme numérique vous permet de consulter plus de 20,000 titres en ligne, de réserver vos ouvrages physiques et d'accéder à des bases de données internationales prestigieuses depuis n'importe où.
+                            </p>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div class="flex gap-4">
+                                    <div class="h-10 w-10 flex-none rounded-lg bg-white/10 flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-uiecc-yellow">devices</span>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold mb-1">Multi-support</h5>
+                                        <p class="text-sm text-white/60">PC, Tablette, Mobile</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="h-10 w-10 flex-none rounded-lg bg-white/10 flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-uiecc-yellow">lock</span>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold mb-1">Sécurisé</h5>
+                                        <p class="text-sm text-white/60">Authentification UIECC</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="h-10 w-10 flex-none rounded-lg bg-white/10 flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-uiecc-yellow">download</span>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold mb-1">Offline</h5>
+                                        <p class="text-sm text-white/60">Lecture hors-ligne</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="h-10 w-10 flex-none rounded-lg bg-white/10 flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-uiecc-yellow">forum</span>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold mb-1">Assistance</h5>
+                                        <p class="text-sm text-white/60">Chat avec bibliothécaire</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="relative">
+                            <div class="relative z-10 bg-white/10 backdrop-blur-xl border border-white/20 p-4 rounded-[40px] shadow-2xl">
+                                <div class="bg-slate-900 rounded-[30px] overflow-hidden aspect-video relative group">
+                                    <div class="absolute inset-0 flex items-center justify-center z-20">
+                                        <button class="h-20 w-20 rounded-full bg-white text-uiecc-green flex items-center justify-center shadow-2xl transform transition-transform group-hover:scale-110">
+                                            <span class="material-symbols-outlined text-4xl fill-1">play_arrow</span>
+                                        </button>
+                                    </div>
+                                    <img src="https://images.unsplash.com/photo-1558021212-51b6ecfa0db9?auto=format&fit=crop&q=80&w=1200" alt="Demo Portal" class="w-full h-full object-cover opacity-60">
+                                </div>
+                            </div>
+                            <!-- Decorative elements -->
+                            <div class="absolute -top-10 -right-10 w-32 h-32 bg-uiecc-yellow/20 rounded-full blur-2xl animate-pulse"></div>
+                            <div class="absolute -bottom-10 -left-10 w-48 h-48 bg-white/10 rounded-full blur-2xl animate-pulse" style="animation-delay: 1s"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Popular Books Section -->
+            <section id="catalogue" class="py-24 bg-slate-50 dark:bg-slate-900/30 overflow-hidden">
+                <div class="mx-auto max-w-7xl px-6">
+                    <div class="flex justify-between items-center mb-12">
+                        <h3 class="font-display text-3xl font-black text-slate-900 dark:text-white">Les plus <span class="text-uiecc-red underline decoration-uiecc-yellow decoration-4 underline-offset-8">consultés</span></h3>
+                        <div class="flex gap-2">
+                            <button id="prev-btn" class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 transition-all shadow-sm">
+                                <span class="material-symbols-outlined">chevron_left</span>
+                            </button>
+                            <button id="next-btn" class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 transition-all shadow-sm">
+                                <span class="material-symbols-outlined">chevron_right</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="books-slider" class="flex gap-8 overflow-x-auto pb-8 scroll-smooth hide-scrollbar pointer-events-auto">
+                        <!-- Book Card -->
+                        <div class="flex-none w-72 group cursor-pointer book-card" 
+                             data-title="L'Étranger" 
+                             data-author="Albert Camus" 
+                             data-year="1942" 
+                             data-genre="Roman"
+                             data-desc="L'Étranger est un roman d'Albert Camus, paru en 1942. Il prend place dans la tétralogie que Camus nommera le « cycle de l'absurde ».">
+                            <div class="relative aspect-[3/4] rounded-2xl overflow-hidden mb-4 shadow-lg group-hover:shadow-2xl transition-all duration-500">
+                                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoSNnhsErNYnYm_ZI04TroWcP_yVBhkZrr6bwZQN7R6nIv4CYnYbW8UA0Z5cBGih7n6Ymdv18avBdaNf2MuPKg62j8q8sy6N7L8yEqiQksym7s-M9k3_iYr2wNxbz2MzjrYAD7mfZppOkwbY1AZAPx-xhcKTGMucSGBQrP6wCBRqqiXlsxlwnNAys72VrBx0Y2818xmivGmLj1XTxXQ6sC2Tjs3Ycx7tyamXFmQmdDPz1RsNn3zbSaIZANp77ESg_ibuQrj1v5dRAr" alt="L'Étranger" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-uiecc-green/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+                                    <button class="w-full py-3 bg-white text-uiecc-green font-bold rounded-xl transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">Consulter</button>
+                                </div>
+                            </div>
+                            <h5 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-uiecc-green transition-colors">L'Étranger</h5>
+                            <p class="text-xs text-slate-500 font-medium">Albert Camus</p>
+                        </div>
+
+                        <div class="flex-none w-72 group cursor-pointer book-card"
+                             data-title="1984" 
+                             data-author="George Orwell" 
+                             data-year="1949" 
+                             data-genre="Dystopie"
+                             data-desc="1984 est le plus célèbre roman de George Orwell, publié en 1949. Il décrit une Grande-Bretagne trente ans après une guerre nucléaire entre l'Est et l'Ouest.">
+                            <div class="relative aspect-[3/4] rounded-2xl overflow-hidden mb-4 shadow-lg group-hover:shadow-2xl transition-all duration-500">
+                                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAovDQ-Y_n4gJRUw_BA-nIhll4YVwFfD-BNIyx4fv85V8ku9uKqv4T24X7n7qs89D4rxNn-PsLcIWCT1tvtPGeT8PYx4oU2vUSXgPQzEwp7SNpC6MJYghHL_9cAOID5hyQzhLSuHE1zA85K2gvO6cUH1VK3i4c1_MVpJf92YsUHHS30oZEdoyeMjqMwyqKmITXiOFox8aKt3xJRE9KNB2QDaXFlc-N6O2g-jNXggydGtdPtamhiHrz5l2DwzbynyVxB4K4PybuFYk3Q" alt="1984" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-uiecc-green/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+                                    <button class="w-full py-3 bg-white text-uiecc-green font-bold rounded-xl transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">Consulter</button>
+                                </div>
+                            </div>
+                            <h5 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-uiecc-green transition-colors">1984</h5>
+                            <p class="text-xs text-slate-500 font-medium">George Orwell</p>
+                        </div>
+
+                        <div class="flex-none w-72 group cursor-pointer book-card"
+                             data-title="Le Petit Prince" 
+                             data-author="Antoine de Saint-Exupéry" 
+                             data-year="1943" 
+                             data-genre="Conte"
+                             data-desc="Le Petit Prince est une œuvre de langue française, la plus connue d'Antoine de Saint-Exupéry. Publié en 1943 à New York.">
+                            <div class="relative aspect-[3/4] rounded-2xl overflow-hidden mb-4 shadow-lg group-hover:shadow-2xl transition-all duration-500">
+                                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5JvOUaGC3vdcJBWbastqHdNSVAIQbHrEYsl1TXvFxv1K5MpxsA78eFnfOYNJrZlwLdYbXcpTZwYvirzFSYKDXPrEMVfODuxV_xDcXrGOrg7KdTaGyoP8yFJQxtTzLqwcBjxBtxJlqSN4Q3DXI7kywHzdAiE5zoFT801Bs6WYk1MwEmW_S4xXDV4TjJweyQz8_GOXPw_qQaGE2GWrO4VHGhYMYsqu0nAAfP9ZQ13xizdrNivoYGo9LA_88Rfg46z_H_lRIJxwsYZWJ" alt="Le Petit Prince" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-uiecc-green/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+                                    <button class="w-full py-3 bg-white text-uiecc-green font-bold rounded-xl transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">Consulter</button>
+                                </div>
+                            </div>
+                            <h5 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-uiecc-green transition-colors">Le Petit Prince</h5>
+                            <p class="text-xs text-slate-500 font-medium">Antoine de Saint-Exupéry</p>
+                        </div>
+
+                        <div class="flex-none w-72 group cursor-pointer book-card"
+                             data-title="Dune" 
+                             data-author="Frank Herbert" 
+                             data-year="1965" 
+                             data-genre="Science-Fiction"
+                             data-desc="Dune est un roman de science-fiction écrit par Frank Herbert et publié en 1965.">
+                            <div class="relative aspect-[3/4] rounded-2xl overflow-hidden mb-4 shadow-lg group-hover:shadow-2xl transition-all duration-500">
+                                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4xtK_MKYBTvQHIw4spwCb4z6fsGbusSaqJhsijaIEAwhWel6WVtZc1uuszst_vLRMfVNkubSaBLoNj2lkHIcc7tjqas18TlazkhDMu-QdB9Er-MXebNVs8FgtownKSSGflwYP2NYnX1ERPGE4n4kbX4yr_FdEXm08gpexWZmEPmp_wBvJHu5nmqveIJoKY4kpfjKrTIFyetydPfXnZ1Lb2kHqCTube8jmqpwRlUSrvnouq6iG6ZpxMbg1S0i1AbmYqyrb3mDxyvZb" alt="Dune" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-uiecc-green/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+                                    <button class="w-full py-3 bg-white text-uiecc-green font-bold rounded-xl transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">Consulter</button>
+                                </div>
+                            </div>
+                            <h5 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-uiecc-green transition-colors">Dune</h5>
+                            <p class="text-xs text-slate-500 font-medium">Frank Herbert</p>
+                        </div>
+                        
+                        <div class="flex-none w-72 group cursor-pointer book-card"
+                             data-title="Sapiens" 
+                             data-author="Yuval Noah Harari" 
+                             data-year="2011" 
+                             data-genre="Histoire"
+                             data-desc="Sapiens : Une brève histoire de l'humanité est un livre de Yuval Noah Harari publié pour la première fois en hébreu en 2011.">
+                            <div class="relative aspect-[3/4] rounded-2xl overflow-hidden mb-4 shadow-lg group-hover:shadow-2xl transition-all duration-500">
+                                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDZ1s0GWn7j78w75rzc51uoxqnV5QFIktQW3Exfpch-lQWGlHeDBcx4yz7osn2D1e6fcHDIfd-Oyo8q21ybPqmdeHvcQJe9R9m5d-nhva2fXYKtk_c21BShQczRuPjcjEJq10-yJ3Q98NrBDxoUnJRg0wxlyMifrgB1BDFJFfWsRz6QQbuFUS-ACZgH2aKaBXmGzjQ-OFxCTIfuc1DTxe6dgkhCqDsXomy_XBET9pvdJnwnGJEZ70xtYv_VWd4t-WuNmQZ8CUv0muE" alt="Sapiens" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-uiecc-green/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+                                    <button class="w-full py-3 bg-white text-uiecc-green font-bold rounded-xl transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">Consulter</button>
+                                </div>
+                            </div>
+                            <h5 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-uiecc-green transition-colors">Sapiens</h5>
+                            <p class="text-xs text-slate-500 font-medium">Yuval Noah Harari</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- News Section -->
+            <section id="news" class="py-24 bg-white dark:bg-slate-900">
+                <div class="mx-auto max-w-7xl px-6">
+                    <div class="text-center mb-16">
+                        <h3 class="font-display text-4xl font-black text-slate-900 dark:text-white mb-4">Actualités & Évènements</h3>
+                        <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-lg">Restez informé des dernières acquisitions, conférences et ateliers de votre bibliothèque.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- News Item -->
+                        <div class="group cursor-pointer">
+                            <div class="relative rounded-3xl overflow-hidden mb-6 aspect-video shadow-lg group-hover:shadow-2xl transition-all">
+                                <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&q=80&w=800" alt="News 1" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                                <div class="absolute top-4 left-4">
+                                    <span class="px-4 py-1.5 bg-uiecc-green text-white text-xs font-bold rounded-full uppercase tracking-wider">Conférence</span>
+                                </div>
+                            </div>
+                            <div class="px-2">
+                                <p class="text-xs font-bold text-uiecc-red mb-2 uppercase tracking-widest">15 Mars 2024</p>
+                                <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-uiecc-green transition-colors">Le numérique au service de la recherche académique</h4>
+                                <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed line-clamp-2">Rejoignez-nous pour une session d'échange sur l'optimisation des outils de recherche en ligne.</p>
+                            </div>
+                        </div>
+
+                        <div class="group cursor-pointer">
+                            <div class="relative rounded-3xl overflow-hidden mb-6 aspect-video shadow-lg group-hover:shadow-2xl transition-all">
+                                <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&q=80&w=800" alt="News 2" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                                <div class="absolute top-4 left-4">
+                                    <span class="px-4 py-1.5 bg-uiecc-green text-white text-xs font-bold rounded-full uppercase tracking-wider">Atelier</span>
+                                </div>
+                            </div>
+                            <div class="px-2">
+                                <p class="text-xs font-bold text-uiecc-red mb-2 uppercase tracking-widest">10 Mars 2024</p>
+                                <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-uiecc-green transition-colors">Atelier d'écriture créative pour les étudiants</h4>
+                                <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed line-clamp-2">Développez votre plume avec des experts en littérature contemporaine lors de nos ateliers hebdomadaires.</p>
+                            </div>
+                        </div>
+
+                        <div class="group cursor-pointer">
+                            <div class="relative rounded-3xl overflow-hidden mb-6 aspect-video shadow-lg group-hover:shadow-2xl transition-all">
+                                <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&q=80&w=800" alt="News 3" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                                <div class="absolute top-4 left-4">
+                                    <span class="px-4 py-1.5 bg-uiecc-green text-white text-xs font-bold rounded-full uppercase tracking-wider">Annonce</span>
+                                </div>
+                            </div>
+                            <div class="px-2">
+                                <p class="text-xs font-bold text-uiecc-red mb-2 uppercase tracking-widest">05 Mars 2024</p>
+                                <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-uiecc-green transition-colors">Arrivée de nouvelles collections en Droit</h4>
+                                <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed line-clamp-2">Plus de 500 nouveaux volumes de jurisprudence internationale sont désormais disponibles en consultation.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-16 text-center">
+                        <button class="px-8 py-4 border-2 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-bold rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Voir toutes les actualités</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Partners Section -->
+            <section class="py-20 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50">
+                <div class="mx-auto max-w-7xl px-6">
+                    <p class="text-center text-xs font-bold text-slate-400 uppercase tracking-[0.3em] mb-12">Nos Partenaires Instituionnels</p>
+                    <div class="flex flex-wrap justify-center items-center gap-12 lg:gap-24 opacity-40 grayscale hover:grayscale-0 transition-all duration-500">
+                        <span class="text-2xl font-black text-slate-400">UNESCO</span>
+                        <span class="text-2xl font-black text-slate-400">AUF</span>
+                        <span class="text-2xl font-black text-slate-400">REDIAC</span>
+                        <span class="text-2xl font-black text-slate-400">IFLA</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ & Help Section -->
+            <section id="help" class="py-24 bg-slate-50 dark:bg-slate-900/50">
+                <div class="mx-auto max-w-7xl px-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+                        <div>
+                            <h3 class="font-display text-4xl font-black text-slate-900 dark:text-white mb-8">Questions <span class="text-uiecc-green">Fréquentes</span></h3>
+                            <div class="space-y-4">
+                                <details class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 open:ring-2 ring-uiecc-green/20 transition-all">
+                                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+                                        <span class="font-bold text-slate-900 dark:text-white">Comment m'inscrire à la bibliothèque ?</span>
+                                        <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+                                    </summary>
+                                    <div class="px-6 pb-6 text-slate-600 dark:text-slate-400">
+                                        L'inscription est automatique pour tous les étudiants et enseignants de l'UIECC. Il vous suffit de vous munir de votre carte d'étudiant lors de votre première visite.
+                                    </div>
+                                </details>
+                                <details class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 open:ring-2 ring-uiecc-green/20 transition-all">
+                                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+                                        <span class="font-bold text-slate-900 dark:text-white">Quelle est la durée maximale d'un prêt ?</span>
+                                        <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+                                    </summary>
+                                    <div class="px-6 pb-6 text-slate-600 dark:text-slate-400">
+                                        Vous pouvez emprunter jusqu'à 5 ouvrages simultanément pour une durée de 15 jours, renouvelable une fois si l'ouvrage n'est pas réservé.
+                                    </div>
+                                </details>
+                                <details class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 open:ring-2 ring-uiecc-green/20 transition-all">
+                                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+                                        <span class="font-bold text-slate-900 dark:text-white">Accès aux ressources numériques hors campus ?</span>
+                                        <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+                                    </summary>
+                                    <div class="px-6 pb-6 text-slate-600 dark:text-slate-400">
+                                        Oui, toutes nos ressources numériques sont accessibles via le portail avec vos identifiants institutionnels (Email UIECC).
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-slate-900 p-10 rounded-[40px] shadow-2xl border border-slate-100 dark:border-slate-800">
+                            <h3 class="font-display text-3xl font-black text-slate-900 dark:text-white mb-6">Contactez-nous</h3>
+                            <form class="space-y-4">
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="space-y-2">
+                                        <label class="text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">Prénom</label>
+                                        <input type="text" placeholder="Loic" class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl px-4 py-3 focus:ring-2 ring-uiecc-green transition-all">
+                                    </div>
+                                    <div class="space-y-2">
+                                        <label class="text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">Nom</label>
+                                        <input type="text" placeholder="Etoundi" class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl px-4 py-3 focus:ring-2 ring-uiecc-green transition-all">
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">Email Institutionnel</label>
+                                    <input type="email" placeholder="loic.etoundi@uiecc.org" class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl px-4 py-3 focus:ring-2 ring-uiecc-green transition-all">
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">Message</label>
+                                    <textarea rows="4" placeholder="Comment pouvons-nous vous aider ?" class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl px-4 py-3 focus:ring-2 ring-uiecc-green transition-all"></textarea>
+                                </div>
+                                <button type="submit" class="w-full py-4 bg-uiecc-green text-white font-bold rounded-xl shadow-lg shadow-uiecc-green/20 hover:bg-uiecc-green/90 transition-all group flex items-center justify-center gap-2">
+                                    Envoyer le message
+                                    <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">send</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-slate-950 text-white pt-24 pb-12">
+            <div class="mx-auto max-w-7xl px-6">
+                <!-- Newsletter -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-20 pb-20 border-b border-white/10">
+                    <div>
+                        <h4 class="text-3xl font-black font-display mb-4">Inscrivez-vous à notre <span class="text-uiecc-green">Newsletter</span></h4>
+                        <p class="text-slate-400">Recevez mensuellement les résumés de nos nouvelles collections et évènements.</p>
+                    </div>
+                    <form class="flex flex-col sm:flex-row gap-4">
+                        <input type="email" placeholder="Votre adresse email" class="flex-grow bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-uiecc-green focus:outline-none transition-all">
+                        <button class="bg-uiecc-green text-white font-bold px-8 py-4 rounded-2xl hover:bg-uiecc-green/90 transition-all transition-colors duration-300">S'abonner</button>
+                    </form>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
+                    <div>
+                        <div class="flex items-center gap-3 mb-8">
+                            <img src="assets/icons/image.png" alt="UIECC Logo" class="h-10 w-auto brightness-200">
+                            <div class="flex flex-col">
+                                <h1 class="font-display text-xl font-black leading-tight tracking-tight text-white uppercase">UIECC</h1>
+                                <p class="text-[10px] font-bold tracking-widest text-uiecc-yellow leading-none">BIBLIOTHÈQUE</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-8">
+                            L'excellence académique à travers l'accès universel au savoir. Une initiative conjointe du Cameroun et du Congo.
+                        </p>
+                        <div class="flex gap-4">
+                            <a href="#" class="h-12 w-12 rounded-2xl bg-white/5 flex items-center justify-center text-slate-400 hover:text-uiecc-green hover:bg-white/10 transition-all border border-white/10">
+                                <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                            </a>
+                            <a href="#" class="h-12 w-12 rounded-2xl bg-white/5 flex items-center justify-center text-slate-400 hover:text-uiecc-green hover:bg-white/10 transition-all border border-white/10">
+                                <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-white mb-8 border-l-4 border-uiecc-green pl-4">Navigation</h4>
+                        <ul class="space-y-4">
+                            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors">Accueil</a></li>
+                            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors">Notre Vision</a></li>
+                            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors">Bibliothèque Physique</a></li>
+                            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors">Services de Prêt</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-white mb-8 border-l-4 border-uiecc-green pl-4">Ressources</h4>
+                        <ul class="space-y-4">
+                            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors">E-Books</a></li>
+                            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors">Journaux Académiques</a></li>
+                            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors">Thèses & Mémoires</a></li>
+                            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors">Archives Numériques</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-white mb-8 border-l-4 border-uiecc-green pl-4">Contact</h4>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-uiecc-green text-sm mt-1">location_on</span>
+                                <span class="text-sm text-slate-400">Campus UIECC, Sangmélima, Cameroun</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-uiecc-green text-sm">mail</span>
+                                <span class="text-sm text-slate-400">contact@uiecc-bibliotheque.org</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-uiecc-green text-sm">call</span>
+                                <span class="text-sm text-slate-400">+237 657 50 05 60</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-uiecc-green text-sm">schedule</span>
+                                <span class="text-sm text-slate-400">Lun - Sam : 08h00 - 18h00</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+                    <p class="text-xs text-slate-500">© 2024 Université Inter-État Cameroun-Congo. Tous droits réservés.</p>
+                    <div class="flex gap-8">
+                        <a href="#" class="text-xs text-slate-500 hover:text-white transition-colors">Confidentialité</a>
+                        <a href="#" class="text-xs text-slate-500 hover:text-white transition-colors">Conditions d'utilisation</a>
+                        <a href="#" class="text-xs text-slate-500 hover:text-white transition-colors">Accessibilité</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Back to top button -->
+        <button id="back-to-top" class="fixed bottom-8 right-8 z-[70] p-4 bg-uiecc-green text-white rounded-2xl shadow-2xl translate-y-24 opacity-0 transition-all duration-500 hover:bg-uiecc-green/90">
+            <span class="material-symbols-outlined text-2xl">arrow_upward</span>
+        </button>
+
+        <!-- Book Details Modal -->
+        <div id="book-modal" class="fixed inset-0 z-[100] hidden">
+            <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" id="modal-overlay"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl p-6">
+                <div class="bg-white dark:bg-slate-900 rounded-[32px] overflow-hidden shadow-2xl flex flex-col md:flex-row relative animate-fade-in">
+                    <button id="close-modal" class="absolute top-6 right-6 z-10 p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white hover:bg-uiecc-red hover:text-white transition-colors">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                    
+                    <div class="md:w-1/3 bg-slate-100 dark:bg-slate-800 p-12 flex items-center justify-center">
+                        <img id="modal-image" src="" alt="Book Cover" class="w-full shadow-2xl rounded-lg">
+                    </div>
+                    
+                    <div class="md:w-2/3 p-12">
+                        <div class="flex items-center gap-3 mb-6">
+                            <span id="modal-genre" class="px-4 py-1.5 rounded-full bg-uiecc-green/10 text-uiecc-green text-xs font-bold uppercase tracking-wider">Roman</span>
+                            <span id="modal-year" class="text-sm font-bold text-slate-400">1942</span>
+                        </div>
+                        <h3 id="modal-title" class="font-display text-4xl font-black text-slate-900 dark:text-white mb-2">L'Étranger</h3>
+                        <p id="modal-author" class="text-xl font-bold text-uiecc-green mb-8 italic">Albert Camus</p>
+                        
+                        <div class="prose prose-slate dark:prose-invert max-w-none mb-10">
+                            <p id="modal-desc" class="text-slate-600 dark:text-slate-400 leading-relaxed text-lg">
+                                L'Étranger est un roman d'Albert Camus, paru en 1942. Il prend place dans la tétralogie que Camus nommera le « cycle de l'absurde ».
+                            </p>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-4">
+                            <button class="px-8 py-4 bg-uiecc-green text-white font-bold rounded-2xl shadow-lg hover:shadow-uiecc-green/20 hover:scale-105 transition-all">
+                                Lire Maintenant
+                            </button>
+                            <button class="px-8 py-4 border-2 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-bold rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+                                Réserver l'exemplaire
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
